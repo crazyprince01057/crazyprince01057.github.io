@@ -777,6 +777,16 @@ body:has(#arrival-dialog[open]) #guild-system::backdrop {background:transparent;
 }
 @media(max-width:720px){.gw-top-actions button{min-width:44px;min-height:44px}.gw-top-actions [data-gw-help]{width:44px;min-width:44px}.guild-dialog-head>button{width:44px;height:44px}.gw-mobile-move{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px)}.gw-foot button{min-height:44px}}
 
+/* Optional diagnostic, enabled only with ?frameStats=1. */
+.gw-stats{position:absolute;z-index:8;left:max(16px,env(safe-area-inset-left));top:max(18px,env(safe-area-inset-top));width:min(316px,calc(100% - 32px));box-sizing:border-box;display:grid;gap:5px;padding:12px 12px 12px 15px;border:1px solid #b9a577;border-left:3px solid #c9ac68;border-radius:3px;color:#f4eee0;background:#182c2bef;box-shadow:0 6px 22px #0c15154d;font:500 12px/1.55 var(--guild-sans);font-variant-numeric:tabular-nums;user-select:text}
+.gw-stats strong{color:#f4d997;font:700 15px/1.55 var(--guild-serif);padding-right:34px}
+.gw-stats span{padding-right:29px;overflow-wrap:anywhere}
+.gw-stats small{font:inherit;font-size:11px;color:#c7dad4;border-top:1px solid #75887f75;padding-top:6px}
+.gw-stats button{position:absolute;right:3px;top:3px;width:34px;height:34px;border:1px solid transparent;border-radius:3px;color:#e9dfc6;background:none;font-size:21px;cursor:pointer}
+.gw-stats button:hover,.gw-stats button:active{background:#ffffff20}
+.gw-stats button:focus-visible{outline:2px solid #eeddb0;outline-offset:-3px}
+@media(max-width:700px),(pointer:coarse){.gw-stats{top:max(72px,calc(env(safe-area-inset-top) + 60px));left:12px;width:min(316px,calc(100% - 24px))}.gw-stats button{width:40px;height:40px}}
+
 :root{--cs-success:oklch(41% .055 154);--cs-danger:oklch(43% .13 32);--cs-preview:oklch(85% .038 91);--cs-space:8px}
 .town-own-appearance{margin:18px 0 12px;padding:14px 0;border-block:1px solid var(--guild-line);color:var(--guild-ink)}
 .town-own-appearance>div{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.town-own-appearance strong{font:700 14px var(--guild-serif)}#town-appearance-summary{font:11px var(--guild-sans);color:var(--guild-green);text-align:right}
@@ -1542,6 +1552,229 @@ html, body {
   .wh-dialog *{transition:none!important}
 }
 
+/* Touch play. The scene, paths and controls are shared with desktop. */
+.gw-compass-pad,.gw-drag-advice{display:none}
+.gw-compass-pad[data-held=true]{
+  width:calc(var(--gw-radius) * 2);height:calc(var(--gw-radius) * 2);
+  position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:7;
+  display:grid;place-items:center;border-radius:50%;border:1px solid #ffe3a8ca;
+  background:radial-gradient(circle,#172e2b66 31%,#0e242593 33%,#1026226b 62%,#18322cad 64%);
+  box-shadow:0 1px 10px #0c1c1c42,inset 0 0 0 4px #10232170,inset 0 0 0 5px #eacf9533;
+}
+.gw-compass-pad::before,.gw-compass-pad::after{position:absolute;content:"";inset:-3px;border:4px solid transparent;border-block-color:#f5d595;border-radius:50%;clip-path:inset(0 46%)}
+.gw-compass-pad::after{transform:rotate(90deg)}
+.gw-compass-pin{width:82%;height:82%;max-width:38px;max-height:38px;
+  border:1px solid #fff1c9;border-radius:50%;background:#e4ca8cc9;box-shadow:inset 0 0 0 3px #50443189,0 2px 8px #0b1e1e66}
+.gw-compass-pad[data-fast=true]{border-color:#ffe5a7;box-shadow:0 0 0 6px #ffdb8c38,0 0 16px #ebba5961}
+.gw-compass-call{position:absolute;bottom:calc(100% + 12px);font:700 13px/1.4 var(--guild-serif);color:#fff0c7;background:#0e201ee6;border-radius:2px;padding:3px 8px;letter-spacing:.08em}
+.gw-compass-call:empty{display:none}
+#town-map .gw-canvas{touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;user-select:none}
+#town-map[data-input=touch] :is(.gw-interact kbd,.gw-toast:not([hidden])~.gw-drag-advice){display:none!important}
+#town-map[data-input=touch][data-mode=first-person] .gw-stage:not([data-inspecting]) .gw-drag-advice:not([hidden]){
+  display:block;position:absolute;z-index:2;top:calc(12px + env(safe-area-inset-top));pointer-events:none;
+  left:50%;transform:translateX(-50%);margin:0;padding:9px 14px;max-width:92%;
+  white-space:nowrap;font:500 13px/1.5 var(--guild-sans);letter-spacing:.03em;
+  color:#f3e8cf;background:#102321e3;border-block:1px solid #c5a36b80;
+}
+#town-map[data-input=touch] .gw-interact{left:50%;min-height:52px;max-width:min(calc(100vw - 150px),325px);
+  padding:7px 12px;bottom:calc(14px + env(safe-area-inset-bottom));border-color:#e0be79;
+  background:linear-gradient(108deg,#1a342fee,#122321fa);
+  box-shadow:inset 0 0 0 2px #142922, inset 0 0 0 3px #c6a66e55,0 4px 14px #071b1845;
+  justify-content:center;touch-action:manipulation}
+#town-map[data-input=touch] .gw-interact span{text-align:center;min-width:0;white-space:normal}
+#town-map[data-input=touch] .gw-interact strong{font-size:14px;line-height:1.35}
+#town-map[data-input=touch] .gw-interact small{line-height:1.35;font-size:12px}
+#town-map[data-input=touch] .gw-toast{top:calc(8px + env(safe-area-inset-top));max-width:min(89vw,460px);font-size:13px;pointer-events:none}
+.gw-phone-options{display:grid;margin-block:4px 18px}
+.gw-selector{display:flex;align-items:center;justify-content:space-between;padding:7px 0;gap:7px;min-height:54px;border-bottom:1px solid #ceb4793b}
+.gw-selector strong{font-size:14px;color:#ebdec0}
+.gw-options{display:flex;gap:4px}
+#guild-system .gw-selector button{min-height:44px;padding:6px 12px;min-width:48px;font-size:14px}
+#guild-system .gw-selector [aria-pressed=true]{color:#172622;background:var(--gs-gold);box-shadow:inset 0 0 0 2px #ecd6a600,inset 0 -3px #ae8e57}
+@media (pointer:coarse){
+  #main{height:100vh;height:100dvh}
+  #town-map[data-mode=first-person] .gw-stage:not([data-inspecting]) .gw-leap{
+    right:calc(12px + env(safe-area-inset-right));bottom:calc(83px + env(safe-area-inset-bottom));
+    width:56px;height:56px;background:#102420cc;border-color:#ead399a1}
+  #guild-system-open{min-height:50px;min-width:56px;
+    bottom:calc(15px + env(safe-area-inset-bottom));right:calc(12px + env(safe-area-inset-right));padding:6px 10px}
+  #town-map[data-mode=first-person] .gw-stage.gw-left-hand:not([data-inspecting]) .gw-leap,
+  #guild-system-open.gw-left-hand{right:auto;left:calc(12px + env(safe-area-inset-left))}
+  #guild-system-open kbd,#guild-system kbd{display:none}
+  #guild-system .gs-header{display:flex;gap:10px;min-height:54px;padding:4px 12px}
+  #guild-system .gs-header h1{font-size:19px;flex-shrink:0;margin:0}
+  .gs-header .gs-close{margin-left:auto;min-height:44px;font-size:14px}
+  #guild-system .gs-scroll{min-height:0;min-width:0;overscroll-behavior:contain;scroll-padding-bottom:8px}
+  .gs-layout,.gs-pane,.gs-map-grid{min-width:0}
+  #guild-system :is(button,a),#town-map button,#guild-system-open{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  #guild-system .gs-button,.gs-subnav button,#guild-system .gs-map-grid nav button{min-height:44px}
+  #guild-system :is(input[type=text],input[type=password],textarea){font-size:16px}
+  #guild-system .gs-map-grid nav{align-content:start}
+  #guild-system .gs-map-grid nav .gs-button{gap:6px;letter-spacing:0;padding:6px 5px}
+  #guild-system .gs-route{position:sticky;bottom:-1px;background:#172821;z-index:2;padding-block:6px;gap:7px;min-width:0;border-top:1px solid var(--gs-line)}
+  #guild-system .gs-route p{font-size:12px;line-height:1.42}
+  #guild-system .gs-route button{padding:7px 10px;min-width:0;flex:none;font-size:14px;letter-spacing:0}
+  #guild-system .gs-controls-list{grid-template-columns:3.3em 1fr;gap:8px}
+  #guild-system .gs-controls-list dd{line-height:1.6}
+  #guild-system .gs-control-rows>div:has([data-gw-pointer]){display:none}
+  #guild-system .gs-button:active,#guild-system .gs-nav button:active,#guild-system-open:active,#town-map .gw-interact:active {background:#44594c}
+  #guild-system .gs-primary:not(:disabled):active,#town-map .gw-leap:active{background:#fcdf9c;color:#162421}
+  #guild-system .gw-encounter-body{align-items:start}
+  #guild-system .gw-encounter-body p{line-height:1.65}
+}
+@media (pointer:coarse) and (max-width:850px),(pointer:coarse) and (max-height:600px){
+  #guild-system[open],#guild-system[open][data-view]{
+    inset:0;width:100%;height:100vh;height:100dvh;max-height:none;max-width:none;
+    border:0;border-radius:0;box-sizing:border-box;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  #guild-system .gs-pane{padding:12px 13px 16px}
+  #guild-system .gs-pane-head h2{font-size:21px}
+  #guild-system .gs-pane-head{gap:6px;margin-bottom:9px}
+}
+@media (pointer:coarse) and (max-width:850px) and (orientation:portrait){
+  #guild-system .gs-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  #guild-system .gs-nav{display:flex;flex-direction:row;border-bottom:1px solid var(--gs-line);border-right:0;gap:3px;padding:3px 6px}
+  #guild-system .gs-nav button{flex:1;min-width:0;text-align:center;font-size:14px;letter-spacing:.03em;padding-inline:2px}
+  #guild-system .gs-map-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  #guild-system .gs-map-grid nav{grid-template-columns:repeat(auto-fit,minmax(min(125px,46%),1fr));gap:0 6px}
+  #guild-system .gs-map-grid canvas{width:100%;max-width:min(100%,46dvh);height:auto}
+  #guild-system [data-system-panel=map] .gs-pane-head{display:none}
+  #guild-system .gs-map-grid nav .gs-button{font-size:14px}
+  #guild-system .gs-map-grid nav span{width:21px;height:21px;font-size:13px}
+  #guild-system .gs-scroll{scroll-padding-bottom:65px}
+}
+@media (orientation:landscape) and (max-height:600px) and (pointer:coarse){
+  #guild-system .gs-header{padding:2px 13px;min-height:49px}
+  #guild-system .gs-layout{grid-template-columns:78px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  #guild-system .gs-nav{display:flex;flex-direction:column;gap:3px;padding:6px;overflow-y:auto;min-height:0}
+  #guild-system .gs-nav button{font-size:14px;padding:5px;text-align:center;flex:none}
+  #guild-system .gs-pane{padding:10px 14px}
+  #guild-system .gs-character-body{grid-template-columns:minmax(115px,27%) minmax(0,1fr);gap:14px}
+  #guild-system .gs-character-picture{height:auto;max-height:calc(100dvh - 77px)}
+  #guild-system .gs-character-picture img{max-height:calc(100dvh - 96px)}
+  #guild-system [data-system-panel=map] .gs-pane-head{display:none}
+  #guild-system .gs-map-grid{--map-size:calc(100dvh - 136px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    grid-template-columns:minmax(0,43%) minmax(0,1fr);grid-template-rows:max(95px,var(--map-size)) auto;gap:6px 14px}
+  #guild-system .gs-map-grid canvas{width:auto;height:auto;max-height:100%;max-width:100%}
+  #guild-system .gs-map-grid nav{height:100%;min-width:0;min-height:0;overflow-y:auto;
+    scroll-padding-block:5px;grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr));gap:0 6px}
+  #guild-system .gs-map-grid nav .gs-button{font-size:14px;gap:6px}
+  #guild-system .gs-map-grid nav span{font-size:13px;width:22px;height:22px}
+  #guild-system .gs-route{grid-column:1/-1;position:static}
+  #guild-system .gs-route p{font-size:13px}
+  #guild-system .gw-encounter-body img{height:clamp(100px,42vh,188px);width:auto;max-width:100%;object-fit:contain}
+}
+@media (max-width:355px){
+  #guild-system .gs-map-grid nav .gs-button{font-size:13px;padding-inline:2px}
+  #guild-system .gs-route button{font-size:13px;padding:6px}
+  #guild-system .gw-selector .gs-button{min-width:42px;padding:5px 9px}
+  #town-map[data-input=touch] .gw-interact{max-width:calc(100vw - 142px);padding-inline:7px}
+}
+
+/* Small in-world wayfinder. Keep the camera unobstructed outside a commission. */
+#town-map .gw-bearing{
+  position:absolute;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top));
+  border:1px solid #a78e60b8;border-radius:3px;color:#f6eace;z-index:2;
+  min-height:44px;max-width:min(96%,368px);padding:8px 16px;
+  display:flex;gap:11px;align-items:center;line-height:1.3;white-space:nowrap;
+  background:linear-gradient(103deg,#102823ea,#0c1c1ce6);box-shadow:0 2px 13px #0613112b,inset 0 0 0 3px #0b1d1b5e;
+  font:700 15px/1.4 var(--guild-serif);letter-spacing:.04em;cursor:pointer;
+}
+#town-map .gw-bearing:focus-visible{outline:2px solid var(--gs-focus);outline-offset:3px}
+#town-map .gw-bearing:active{background:#35493e}
+#town-map .gw-bearing small{color:#d8c8a2;font:500 13px/1.3 var(--guild-sans);letter-spacing:.02em}
+#town-map .gw-bearing i{width:16px;height:18px;clip-path:polygon(50% 0,100% 100%,50% 75%,0 100%);
+  background:linear-gradient(to right,#fcecc1 50%,#d7ad66 50%);margin-right:1px}
+#town-map .gw-at-stop i{height:13px;width:13px;background:#8ddbaa;transform:rotate(45deg)!important;clip-path:none;
+  box-shadow:inset 0 0 0 2px #22503e,0 0 0 1px #b8d9aa}
+#town-map .gw-at-stop small{color:#beebcb}
+#town-map .gw-bearing[hidden],#town-map .gw-stage[data-inspecting] .gw-bearing,
+#town-map .gw-toast:not([hidden])~.gw-bearing,#town-map .gw-drag-advice:not([hidden])~.gw-bearing,
+#town-map .gw-stage[data-inspecting] .gw-drag-advice{display:none!important}
+.gw-lit-list{list-style:none;display:flex;gap:6px 15px;padding:0;flex-wrap:wrap;margin:12px 0 14px}
+.gw-lit-list li{font:600 14px/1.5 var(--guild-serif);display:inline-flex;align-items:center;gap:7px;color:#b4c8bc}
+.gw-lit-list li::before{content:"";width:10px;height:14px;display:inline-block;border:1px solid currentColor;
+  border-radius:45% 45% 26% 26%;box-shadow:inset 0 0 0 2px #1a302e}
+.gw-lit-list [data-check=true]{color:#ffdc93}
+.gw-lit-list [data-check=true]::before{background:#ffe598;box-shadow:inset 0 0 0 2px #8f6831,0 0 9px #f4ba5c77}
+.gs-record .gw-task-title~.gw-task-title{margin-top:20px;border-top:1px solid #dabb7c45;padding-top:14px}
+.gs-record .gw-task-title{margin-top:8px;font-size:18px}
+.gs-record{min-width:0;overflow-wrap:anywhere}
+#guild-system .gs-record .gw-task-body{font-size:14px;line-height:1.65}
+#guild-system [data-trail-link]{margin-block:2px;min-height:44px}
+@media (hover:hover){
+  #town-map .gw-bearing:hover{background:#294136;border-color:#e8d19e}
+}
+@media (max-width:640px),(pointer:coarse) and (max-height:560px){
+  #guild-system .gs-character-body:has(.gw-task-title){display:block}
+  #guild-system .gs-character-body:has(.gw-task-title) .gs-character-picture,
+  #guild-system .gs-record:has(.gw-task-title) :is(h3,.gw-record-kicker){display:none}
+  #guild-system .gs-record .gw-task-list{display:flex;flex-wrap:wrap;gap:6px 17px;margin-block:12px}
+  #guild-system .gs-record .gw-task-title{font-size:17px}
+  #guild-system .gs-record .gw-task-list li{font-size:13px;gap:6px}
+  #guild-system .gw-task-tip{padding-bottom:8px}
+  #town-map .gw-bearing{padding:8px 12px;font-size:14px;gap:9px}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:525px){
+  #town-map .gw-bearing{top:calc(6px + env(safe-area-inset-top))}
+  #guild-system .gw-selector{min-height:48px}
+  #guild-system [data-system-panel=controls] .gs-pane-head{display:none}
+  #guild-system [data-system-panel=controls] .gs-control-rows{margin:0}
+  #guild-system .gw-phone-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+  #guild-system .gw-selector .gs-button{padding-inline:10px}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:525px) and (max-width:660px){
+  #guild-system .gw-phone-options{grid-template-columns:minmax(0,1fr)}
+}
+@media (pointer:coarse) and (max-height:305px){
+  #guild-system .gs-header{min-height:46px}
+  #town-map .gw-bearing{top:calc(3px + env(safe-area-inset-top))}
+}
+
+/* Talk over the street, leaving the object in view, with a native modal focus trap. */
+#town-map .gw-stage[data-lantern] .gw-bearing,
+#town:has(#guild-system[open][data-view=encounter]) .gw-leap,
+body:has(#guild-system[open][data-view=encounter]) :is(.gw-interact,.gw-leap,.gw-bearing,#guild-system-open,.gw-drag-advice){visibility:hidden}
+#guild-system[open][data-view=encounter][data-street=lamp],
+#guild-system[open][data-view=encounter][data-street=visit]{
+  width:min(510px,calc(100% - 28px));height:fit-content;min-height:0;
+  max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 36px);
+  margin:auto auto max(18px,calc(env(safe-area-inset-bottom) + 9px));padding:0;
+  display:flex;flex-direction:column;overflow:auto;
+  border:1px solid #b99e69;border-radius:4px;box-shadow:inset 0 0 0 3px #152924,inset 0 0 0 4px #b7975b4d,0 4px 26px #030e0b55;
+  background:linear-gradient(125deg,#10221ff7,#192d28fa 70%,#18251ff5)
+}
+#guild-system[open][data-view=encounter]:is([data-street=lamp],[data-street=visit])::backdrop{background:linear-gradient(0deg,#080e0f55,transparent 70%)}
+#guild-system[data-view=encounter]:is([data-street=lamp],[data-street=visit]) :is(.gs-nav,.gs-header){display:none}
+#guild-system[data-view=encounter]:is([data-street=lamp],[data-street=visit]) .gs-layout{display:block;min-height:auto}
+#guild-system[data-view=encounter]:is([data-street=lamp],[data-street=visit]) .gs-scroll{overflow:visible}
+#guild-system[data-view=encounter]:is([data-street=lamp],[data-street=visit]) [data-system-panel=encounter]{display:flex;flex-direction:column;padding:18px 21px 20px}
+#guild-system [data-gw-speaker]{font-size:13px;letter-spacing:.07em}
+#guild-system[data-view=encounter] :is([data-gw-speaker],.gw-encounter-body,.gw-encounter-body p){margin:0}
+#guild-system[data-view=encounter]:is([data-street=lamp],[data-street=visit]) [data-gw-speaker]{order:-1;color:#e3c283;font-size:12px}
+#guild-system[data-view=encounter] .gs-pane-head{margin:3px 0 9px}
+#guild-system[data-view=encounter] .gs-pane-head h2{font-size:22px}
+#guild-system[data-view=encounter] [data-gw-dialogue]{line-height:1.7;font-size:14px;letter-spacing:.015em}
+#guild-system[data-view=encounter] .gw-encounter-body img{width:100%;height:144px;object-fit:contain}
+#guild-system[data-view=encounter] .gs-actions{margin-top:14px;gap:9px}
+#guild-system[data-view=encounter] .gs-actions button{min-height:45px;padding:8px 14px;font-size:14px}
+@media(pointer:coarse) and (max-width:539px){
+  #guild-system[open][data-view=encounter]:is([data-street=lamp],[data-street=visit]) [data-system-panel=encounter]{padding:16px}
+  #guild-system[data-view=encounter] .gs-actions button{font-size:14px;padding-inline:10px;letter-spacing:0}
+  #guild-system[data-view=encounter] .gs-actions .gs-primary{flex:1}
+  #guild-system[data-view=encounter] .gw-encounter-body img{max-height:118px}
+}
+@media(pointer:coarse) and (orientation:landscape) and (min-width:540px) and (max-height:539px){
+  #guild-system[open][data-view=encounter]:is([data-street=lamp],[data-street=visit]){
+    width:min(47%,426px);margin:auto max(13px,calc(env(safe-area-inset-right) + 10px)) auto auto}
+  #guild-system[data-view=encounter] .gs-actions button{font-size:13px;padding-inline:8px;letter-spacing:0}
+  #guild-system[data-view=encounter] .gw-encounter-body:not(:has(img[hidden])){display:grid;grid-template-columns:70px 1fr;gap:10px}
+  #guild-system[open][data-view=encounter]:is([data-street=lamp],[data-street=visit]) [data-system-panel=encounter]{padding:14px}
+  #guild-system[data-view=encounter] .gw-encounter-body img{max-height:98px}
+}
+
+.gw-home-note{max-width:36em;line-height:1.7;margin:14px 0 2px}
+
 /* The public guest book sits over the real guild, only before the first walk. */
 body{background:#101e1e;margin:0}
 body [hidden]{display:none!important}
@@ -1674,3 +1907,72 @@ body [hidden]{display:none!important}
   #guild-system .gs-control-rows>div:has([data-gw-pointer]){display:none}
 }
 @media(prefers-reduced-motion:reduce){#entry *{transition:none!important;animation:none!important}}
+
+/* Keep a whole page of the guest book readable on short phones. */
+@media (pointer:coarse){
+  #entry{height:100vh;height:100dvh}
+  #entry :is(a,button,#professions label){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  #entry .bottom :is(a,button),#entry .entrance-actions a{min-height:42px;display:inline-flex;align-items:center}
+  #enroll{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  #entry .bottom{margin-top:5px}
+  #entry .enter:active{background:#ffe4ac}
+  #entry #name{scroll-margin-top:35px}
+  #progress{overflow:auto;align-items:safe center}
+}
+@media(max-height:720px) and (max-width:700px){
+  #enroll{justify-content:center;padding-top:max(14px,env(safe-area-inset-top))}
+  #entry h1{margin:9px 0 7px;font-size:clamp(31px,8vw,39px)}
+  #entry .intro-line{line-height:1.5}
+  #book{margin-top:12px}
+  #book .your-name,#book legend{margin-bottom:5px}
+  #entry #professions{margin-top:11px}
+  #entry #trait{margin:9px 0 10px}
+  #entry #local-save{margin-top:8px;line-height:1.55}
+  #entry .enter{gap:8px;min-height:46px;font-size:15px;padding:9px 12px}
+  #entry .entrance-actions{gap:12px;font-size:13px}
+}
+@media(max-width:351px){
+  #enroll{padding-inline:13px}
+  #entry #professions{gap:5px}
+  #professions img{height:64px}
+  #professions span{font-size:13px;padding-block:4px}
+}
+@media (orientation:landscape) and (max-height:575px) and (min-width:516px){
+  #enroll{display:flex;align-items:center;justify-content:center;min-height:100%;gap:2px;
+    padding:max(10px,env(safe-area-inset-top)) max(4.2vw,calc(env(safe-area-inset-right) + 10px)) max(3px,env(safe-area-inset-bottom)) max(4.2vw,calc(env(safe-area-inset-left) + 10px));
+    background:linear-gradient(90deg,#081717fa,#0a1919bb 50%,#081515c2)}
+  #entry .town-print{inset:0;height:100%;opacity:.29;mask-image:linear-gradient(90deg,transparent,black 62%)}
+  .enroll-inner{width:100%;max-width:980px;display:grid;align-self:center;align-items:start;
+    grid-template-columns:minmax(0,.88fr) minmax(0,1.25fr);gap:0 5vw}
+  #entry .ledger-title{grid-area:1/1;font-size:14px;line-height:1.4;gap:7px}
+  #entry .ledger-title img{width:22px;height:auto}
+  #entry h1{grid-area:2/1;font-size:clamp(26px,4.6vw,48px);margin:5px 0 7px}
+  #entry .intro-line{grid-area:3/1;font-size:14px;line-height:1.5;margin-bottom:10px;max-width:20em}
+  #book{display:contents}
+  #book .your-name{grid-area:4/1;font-size:13px;line-height:19px;margin:0 0 4px}
+  #book #name{grid-area:5/1;height:44px;padding:8px 12px;font-size:16px}
+  #entry #professions{grid-area:1/2/5/3;gap:8px;margin:0;align-self:center}
+  #book legend{margin-bottom:6px}
+  #professions img{height:clamp(50px,min(25dvh,11vw),117px)}
+  #professions span{gap:3px;font-size:clamp(13px,1.84vw,16px);padding-block:5px;white-space:nowrap}
+  #entry #trait{grid-area:5/2;align-self:center;margin:5px 0;font-size:13px}
+  #entry #local-save{grid-area:6/1;margin:8px 0 0;font-size:12px;line-height:1.45}
+  #book .entrance-actions{grid-area:6/2;gap:15px;align-self:center;font-size:14px}
+  #entry .enter,#entry #retry{gap:10px;min-height:46px;padding:8px 14px;font-size:16px}
+  #entry #issue{grid-column:1/-1}
+  #entry .bottom{position:static;width:100%;max-width:980px;align-self:center;margin:3px auto 0;font-size:13px}
+  #progress{padding:12px}
+  #progress>div>img{width:32px;height:35px}
+  #progress h2,#progress .entrance-actions,#bar{margin-block:8px}
+  #entry #progress a{min-height:37px}
+}
+@media(orientation:landscape) and (max-height:575px) and (min-width:516px) and (max-width:685px){
+  #enroll{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+  .enroll-inner{grid-template-columns:minmax(0,.73fr) minmax(0,1fr);column-gap:18px}
+  #entry .ledger-title{font-size:12px;letter-spacing:.05em}
+  #entry .intro-line{font-size:13px;margin-bottom:7px}
+  #entry #professions{gap:5px}
+  #entry .enter{padding:8px 9px;font-size:14px;gap:6px}
+  #book .entrance-actions{gap:10px;font-size:13px}
+  #entry #trait{font-size:12px;line-height:1.4}
+}

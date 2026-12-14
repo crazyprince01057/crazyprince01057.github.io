@@ -627,6 +627,12 @@ window.AIFadianArcade = (() => {
     system=window.AifadianGuildSystem.mount(systemDialog,$('#guild-system-open'),{
       onOpen:()=>world?.pause(),onClose:()=>world?.focus()
     });
+    if(location.protocol==='https:'&&matchMedia('(pointer: coarse)').matches){
+      const more=document.createElement('p');
+      more.className='gs-muted gw-home-note';
+      more.textContent='想把灰石镇放到手机桌面，可在浏览器菜单里找「添加到主屏幕」。进镇时仍需联网。';
+      $('[data-system-panel="controls"]').append(more);
+    }
     $('#arrival-replay').onclick=()=>{location.hash='opening'};
     $('[data-launch="games"]').onclick=()=>showGames();
     $('[data-copy-town]').onclick=()=>share(location.hash,$('[data-copied]'));
@@ -711,6 +717,19 @@ window.AIFadianArcade = (() => {
     opening.play().catch(endOpening);
   }
   name.addEventListener('input',()=>name.setCustomValidity(''));
+  name.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.isComposing&&!book.elements.role.value&&name.value.trim()){
+      e.preventDefault();name.blur();book.querySelector('input[type=radio]').focus({preventScroll:true});
+      book.querySelector('fieldset').scrollIntoView({block:'nearest'});
+    }
+  });
+  if(globalThis.visualViewport){
+    const updateKeyboard=()=>{
+      if(document.activeElement===name&&visualViewport.height<innerHeight-80)name.scrollIntoView({block:'center'});
+    };
+    visualViewport.addEventListener('resize',updateKeyboard);
+    name.addEventListener('blur',()=>{if(entry.isConnected)entry.scrollTop=0;});
+  }
   book.onchange=()=>{
     const role=book.elements.role.value;
     if(Object.hasOwn(roles,role))$('#trait').textContent=roles[role];
