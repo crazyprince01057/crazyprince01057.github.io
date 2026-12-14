@@ -647,6 +647,13 @@ window.AIFadianArcade = (() => {
     });
     window.addEventListener('hashchange',navigate);
   }
+  // Start downloading the walkable scene while the player watches the short
+  // film or enters a name. Loading never creates a character or starts input.
+  if(location.protocol==='https:'||location.protocol==='http:'){
+    const preload=document.createElement('link');
+    preload.rel='modulepreload';preload.href='./engine.js';
+    document.head.append(preload);
+  }
   function failure() {
     if(bootError||loaded)return;
     bootError=true;
@@ -660,23 +667,31 @@ window.AIFadianArcade = (() => {
   async function boot() {
     if(started)return;
     started=true;enroll.hidden=true;$('#progress').hidden=false;
-    const watchdog=setTimeout(failure,105000);
+    const waiting=setTimeout(()=>{
+      $('#loading-note').textContent='街道还在加载。可以留在这里等，也可以先看全景。';
+    },16000);
+    const slow=setTimeout(()=>{
+      $('#loading-note').textContent='连接较慢，仍在等待街道。也可以重试或改看全景。';
+      $('#retry').hidden=false;$('#retry').onclick=()=>location.reload();
+    },82000);
+    function clearWatch(){clearTimeout(waiting);clearTimeout(slow)}
     try {
       const {mountWorld}=await import('./engine.js');
       if(bootError)return;
+      clearTimeout(waiting);
       $('#loading-note').textContent='正在点亮公会的窗灯';
       $('#main').hidden=false;$('#main').inert=true;
       wireControls();
       world=mountWorld(host,{enter,system,api:shelf,account:()=>({id:profile.id}),onReady() {
         if(bootError)return;
-        clearTimeout(watchdog);
+        clearWatch();
         world.setCharacter(profile);
         loaded=true;
         document.body.dataset.inTown='true';
         $('#main').inert=false;entry.hidden=true;entry.remove();
         navigate();
       }});
-    } catch(e){clearTimeout(watchdog);console.warn('灰石镇载入失败',e);failure();}
+    } catch(e){clearWatch();console.warn('灰石镇载入失败',e);failure();}
   }
   function endOpening() {
     if(started || !entry.isConnected || $('#arrival').hidden)return;
