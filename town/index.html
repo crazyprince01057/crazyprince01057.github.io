@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>灰石镇 · AI 发电冒险者公会</title>
+<meta name="description" content="创建你的冒险者，走过河桥逛六家店，去公会接委托，在蔷薇旅舍的二楼看看整个广场。">
+<meta name="theme-color" content="#101e1e">
+<meta property="og:title" content="来灰石镇，做一回冒险者">
+<meta property="og:description" content="走进公会、过河赶集、上楼歇脚。电脑和触屏都可以玩。">
+<meta property="og:image" content="https://crazyprince01057.github.io/town/guild.webp">
+<meta property="og:url" content="https://crazyprince01057.github.io/town/">
+<link rel="canonical" href="https://crazyprince01057.github.io/town/">
+<link rel="icon" href="crest.svg">
+<link rel="stylesheet" href="town.css">
+<script src="journey.js" defer></script>
+</head>
+<body>
+<main id="main" hidden>
+  <section id="town" aria-label="灰石镇">
+    <div id="town-map" aria-label="第一人称公会场景"></div>
+    <button type="button" id="guild-system-open" class="gs-trigger" aria-haspopup="dialog" aria-controls="guild-system" aria-expanded="false">状态 <kbd>Tab</kbd></button>
+  </section>
+</main>
+<dialog id="guild-system" class="guild-system" aria-labelledby="guild-system-title">
+  <header class="gs-header">
+    <h1 id="guild-system-title">冒险者公会</h1>
+    <button type="button" class="gs-close" data-system-close>回到街上 <kbd>Esc</kbd></button>
+  </header>
+  <div class="gs-layout">
+    <nav class="gs-nav" aria-label="公会系统菜单">
+      <button data-system-nav="character" data-system-go="character">角色</button>
+      <button data-system-nav="map" data-system-go="map">地图</button>
+      <button data-system-nav="community" data-system-go="community">见闻</button>
+      <button data-system-nav="controls" data-system-go="controls">设置</button>
+    </nav>
+    <div class="gs-scroll">
+      <section data-system-panel="character" class="gs-pane" aria-labelledby="guild-status-title">
+          <header class="gs-pane-head"><h2 id="guild-status-title" tabindex="-1">角色状态</h2></header>
+          <div class="gs-subnav" aria-label="角色档案" data-town-dossier>
+            <button type="button" data-gw-tab="character" aria-pressed="true">属性</button>
+            <button type="button" data-gw-tab="equipment" aria-pressed="false">装备</button>
+            <button type="button" data-gw-tab="journal" aria-pressed="false">旅记</button>
+          </div>
+          <div class="gs-character-body" data-town-dossier>
+            <div class="gs-character-picture"><div class="gw-avatar-view" aria-label="当前角色形象"></div><span data-gw-appearance-caption>职业立绘</span></div>
+            <div class="gs-record" data-gw-sheet-page><p role="status">正在准备角色档案…</p></div>
+          </div>
+          <p class="gs-binding" data-gw-binding role="status">试玩角色和委托只保存在这个浏览器。旅记从本次入镇起算。</p>
+          <p id="town-appearance-error" role="status" hidden></p>
+          <div id="town-unbound-actions" class="gs-actions" hidden></div>
+        </section>
+      <section data-system-panel="map" class="gs-pane" aria-labelledby="guild-map-title" hidden>
+          <header class="gs-pane-head"><h2 id="guild-map-title" tabindex="-1">灰石镇地图</h2><button type="button" class="gs-button" data-gw-home disabled>返回出生点</button></header>
+          <div class="gs-map-grid">
+            <canvas width="1520" height="1240" aria-label="灰石城地图，红色箭头指示你和朝向。也可用地点列表选择。"></canvas>
+            <nav aria-label="地图地点"></nav>
+            <div class="gs-route">
+              <p class="gs-muted" data-gw-map-note role="status">正在准备营地地图…</p>
+              <button type="button" class="gs-button gs-primary" data-gw-travel disabled>选择目的地</button>
+            </div>
+          </div>
+          <div class="wh-guide" aria-label="前往展点">
+            <button type="button" data-tour="film" disabled>光影回廊<small>看实机录像</small></button>
+            <button type="button" data-tour="case" disabled>星轨展柜<small>查看模型</small></button>
+            <button type="button" data-tour="library" disabled>星灯图书馆<small>查开源项目</small></button>
+            <button type="button" data-tour="desk" disabled>公会接待处<small>入驻说明</small></button>
+          </div>
+        </section>
+      <section data-system-panel="community" class="gs-pane" hidden>
+        <header class="gs-pane-head"><h2 tabindex="-1">镇上见闻</h2></header>
+        <p class="gs-muted">在公会大门内的红毯上按 E，接下「晚归人的晚餐」。试着自己走过桥，向店主问路。</p>
+        <div class="gs-route-list">
+          <button data-tour="hall">冒险者公会<span>去红毯接委托</span></button>
+          <button data-tour="market">河东街市<span>六家店铺与钟楼</span></button>
+          <button data-tour="inn">蔷薇旅舍<span>上楼看公会</span></button>
+          <button data-tour="chapel">晨钟教堂<span>玫瑰窗与管风琴</span></button>
+          <button data-tour="film">实机画框<span>选片播放</span></button>
+          <button data-tour="case">星轨展柜<span>旋转模型</span></button>
+          <button data-tour="library">星灯图书馆<span>查阅开源书目</span></button>
+          <button data-launch="games">小游戏<span>四款街机</span></button>
+        </div>
+        <div class="gs-actions">
+          <button data-copy-town class="gs-button gs-primary">分享入镇链接</button>
+          <a class="gs-button" href="tour.html">定点全景</a>
+          <a class="gs-button" href="visit.png" target="_blank" rel="noopener">邀请二维码</a>
+        </div>
+        <p data-copied role="status" class="gs-muted"></p>
+        <p class="gs-muted">这是独立试玩版。冒险者和委托进度保存在当前浏览器。正式账号、投稿和创作者审核由原站管理。</p>
+      </section>
+      <section data-system-panel="controls" class="gs-pane" aria-labelledby="gs-controls-title" hidden>
+          <header class="gs-pane-head"><h2 id="gs-controls-title" tabindex="-1">设置</h2></header>
+          <div class="gs-control-rows">
+            <div><strong>画质</strong><button type="button" class="gs-button" data-gw-quality disabled>标准</button></div>
+            <div><strong>视角</strong><button type="button" class="gs-button" data-gw-pointer disabled>锁定鼠标</button></div>
+          </div>
+          <h3 class="gs-controls-heading">操作</h3>
+          <dl class="gs-controls-list">
+            <dt><kbd>W A S D</kbd> / 方向键</dt><dd>行走，按住画面拖动环视</dd>
+            <dt><kbd>空格</kbd></dt><dd>跳跃</dd>
+            <dt><kbd>Shift</kbd></dt><dd>奔跑，体力会逐步恢复</dd>
+            <dt><kbd>E</kbd></dt><dd>与附近人物和设施交互，也可以点场景提示</dd>
+            <dt><kbd>Tab</kbd> / <kbd>I</kbd></dt><dd>打开公会系统</dd>
+            <dt><kbd>M</kbd></dt><dd>打开系统地图</dd>
+            <dt><kbd>Esc</kbd></dt><dd>关闭系统、释放鼠标或结束序章</dd>
+            <dt>触屏</dt><dd>左侧拖动行走，右侧滑动环视，轻点跳跃</dd>
+            <dt>公会委托</dt><dd>进门后在红毯上按 E 接单。从角色页的「委托」查看下一站。</dd>
+          </dl>
+          <button type="button" id="arrival-replay" class="gs-button">重播开场</button>
+          <a class="gs-button" href="credits.txt" target="_blank" rel="noopener">制作与署名</a>
+        </section>
+      <section data-system-panel="encounter" class="gs-pane" aria-labelledby="guild-encounter-title" hidden>
+          <header class="gs-pane-head"><h2 id="guild-encounter-title" tabindex="-1"></h2></header>
+          <p class="gs-muted" data-gw-speaker></p>
+          <div class="gw-encounter-body"><img data-gw-speaker-art alt="" hidden><p data-gw-dialogue></p></div>
+          <div class="gs-actions"><button type="button" class="gs-button gs-primary" data-gw-visit></button><button type="button" class="gs-button" data-system-close>稍后再来</button></div>
+        </section>
+    </div>
+  </div>
+</dialog>
+<dialog id="games" aria-label="东侧试炼场">
+  <header><strong>东侧试炼场</strong><button class="gs-close" data-back>返回探索 <kbd>Esc</kbd></button></header>
+  <section id="arcade" class="arcade" hidden aria-label="小游戏专区"></section>
+</dialog>
+<div id="entry">
+  <div class="arrival" id="arrival" hidden>
+    <video id="film" playsinline preload="none" muted disablepictureinpicture aria-label="《归城》开场，轻点画面或按 Esc 跳过"></video>
+  </div>
+  <section id="enroll" hidden aria-labelledby="enroll-title">
+    <div class="town-print" aria-hidden="true"></div>
+    <div class="enroll-inner">
+      <div class="ledger-title"><img src="crest.svg" width="29" height="32" alt=""> AI 发电 <span></span> 冒险者公会</div>
+      <h1 id="enroll-title">初到灰石镇</h1>
+      <p class="intro-line">留个名字，选一门手艺。公会里有一封委托等你来接。</p>
+      <form id="book">
+        <label class="your-name" for="name">冒险者的名字</label>
+        <input id="name" required maxlength="16" autocomplete="off" placeholder="输入昵称" spellcheck="false">
+        <fieldset id="professions">
+          <legend>选择职业</legend>
+          <label><input type="radio" name="role" required value="paladin"><span><img src="role-paladin.webp" alt="">帕拉丁</span></label>
+          <label><input type="radio" name="role" required value="scout"><span><img src="role-scout.webp" alt="">巡林斥候</span></label>
+          <label><input type="radio" name="role" required value="mage"><span><img src="role-mage.webp" alt="">星灯法师</span></label>
+          <label><input type="radio" name="role" required value="smith"><span><img src="role-artisan.webp" alt="">铸火工匠</span></label>
+        </fieldset>
+        <p id="trait" role="status">选好职业后，用第一人称走进镇里。</p>
+        <div class="entrance-actions">
+          <button class="enter" type="submit">创建角色，进入小镇 <span aria-hidden="true">→</span></button>
+          <a href="tour.html">看定点全景</a>
+        </div>
+        <p id="local-save">试玩角色只保存在本浏览器，创建后固定职业。与原站账号分开。</p>
+        <p id="issue" role="alert" hidden></p>
+      </form>
+    </div>
+    <div class="bottom"><button id="replay" type="button">重看《归城》</button><a href="credits.txt" target="_blank" rel="noopener">制作与署名</a></div>
+  </section>
+  <div id="progress" hidden role="status">
+    <div><img src="crest.svg" alt="" width="54" height="60"><h2 id="stage-title">正在走进灰石镇</h2>
+    <p id="loading-note">正在载入三维街道和角色</p>
+    <progress id="bar" max="100" aria-label="载入进度"></progress>
+    <p class="desk">WASD 行走　拖动转身　空格跳跃　E 互动　M 地图</p>
+    <p class="touch">左侧拖动行走，右侧划动转身。轻点「状态」查看地图。</p>
+    <div class="entrance-actions"><button id="retry" hidden>重试</button><a href="tour.html">改看轻量全景</a></div></div>
+  </div>
+  <noscript><a href="walk.mp4">浏览器需要启用脚本才能探索。点击查看实机录像。</a></noscript>
+</div>
+</body>
+</html>

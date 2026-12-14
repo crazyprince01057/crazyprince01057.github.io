@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1819">
+  <meta name="description" content="第一人称探访 AI 发电的灰石城镇。拖动环视，去晨钟教堂、星灯图书馆和冒险者公会，或看一段实机漫游。">
+  <title>灰石城镇 · AI 发电冒险者公会</title>
+  <link rel="canonical" href="https://crazyprince01057.github.io/town/tour.html">
+  <meta property="og:title" content="灰石城镇 · AI 发电冒险者公会">
+  <meta property="og:description" content="走进晨钟教堂，登上星灯书廊。九处地标、十八个全景机位和一段第一人称实机漫游。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://crazyprince01057.github.io/town/tour.html">
+  <meta property="og:image" content="https://crazyprince01057.github.io/town/guild.webp">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="公会的石雕、拱门和玫瑰窗">
+  <link rel="icon" type="image/svg+xml" href="/town/crest.svg">
+  <link rel="stylesheet" href="/town/tour.css">
+  <script src="/town/view.js" defer></script>
+  <script src="/town/tour.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol viewBox="0 0 24 24" id="i-share"><path d="M8 11 16 6.4M8 13l8 4.7"/><circle cx="5.1" cy="12" r="3"/><circle cx="18.8" cy="5" r="3"/><circle cx="18.8" cy="19" r="3"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-film"><circle cx="12" cy="12" r="9.3"/><path fill="currentColor" stroke="none" d="M10 7.8v8.4L16.6 12Z"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-aim"><circle cx="12" cy="12" r="7.2"/><path d="M12 2v4m10 6h-4M12 22v-4M2 12h4"/><circle cx="12" cy="12" r="1"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-cross"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-full"><path d="M4 9V4h5M4 15v5h5M15 4h5v5M15 20h5v-5"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-grid"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16h-.5A1.5 1.5 0 013 14.5V5a2 2 0 012-2h9a2 2 0 012 2v.5"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-sphere"><ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M6 8a7.2 7.2 0 0 1 12 0M6 16a7.2 7.2 0 0 0 12 0"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-plus"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-minus"><path d="M5 12h14"/></symbol>
+</svg>
+<main id="town" aria-label="灰石城镇全景">
+ <div class="scene" id="scene" data-mode="loading">
+   <img id="poster" alt="" fetchpriority="high" draggable="false">
+   <canvas id="panorama" tabindex="0" aria-label="拖动或按方向键环视，按加减键缩放，按 Home 回正。"></canvas>
+ </div>
+ <div class="veil"></div>
+ <header class="mast">
+   <a href="/town/" class="home" aria-label="进入第一人称小镇">
+     <img width="39" height="44" src="/town/crest.svg" alt=""><span>进入小镇<small>第一人称自由行走</small></span>
+   </a>
+   <div class="tools">
+     <button id="film" class="line" aria-haspopup="dialog"><svg><use href="#i-film"/></svg>实机漫游</button>
+     <button id="share" class="gold" aria-haspopup="dialog"><svg><use href="#i-share"/></svg>分享</button>
+   </div>
+ </header>
+ <div id="viewActions" class="viewtools" hidden>
+   <button id="zoomIn" title="放大 (+)" aria-label="放大"><svg><use href="#i-plus"/></svg></button>
+   <button id="zoomOut" title="缩小 (-)" aria-label="缩小"><svg><use href="#i-minus"/></svg></button>
+   <button id="reset" title="视角回正 (Home)" aria-label="视角回正"><svg><use href="#i-aim"/></svg></button>
+   <button id="full" title="全屏" aria-label="全屏" hidden><svg><use href="#i-full"/></svg></button>
+ </div>
+ <footer class="plate">
+   <div class="intro">
+    <div class="spot">
+      <p class="status"><svg><use href="#i-sphere"/></svg><span role="status" id="status">正在载入全景</span><button id="retry" hidden>重试</button></p>
+      <h1 id="title" aria-live="polite">晨钟教堂</h1>
+      <nav id="stations" aria-label="切换附近机位"></nav>
+    </div>
+    <button id="places" class="line" aria-haspopup="dialog"><svg><use href="#i-grid"/></svg>全部地点</button>
+   </div>
+   <nav id="rail" aria-label="选择城镇地标"></nav>
+ </footer>
+ <noscript><img src="/town/guild.webp" alt="晨钟教堂"><p>开启 JavaScript 即可环视城镇，也可直接<a href="/town/walk.mp4">观看漫游录像</a>或<a href="/town/">返回公会</a>。</p></noscript>
+</main>
+<dialog id="map" aria-labelledby="map-title">
+ <div class="bar"><h2 id="map-title">城镇导览</h2><button data-dismiss aria-label="关闭地点列表"><svg><use href="#i-cross"/></svg></button></div>
+ <div class="mapgrid" id="all"></div>
+ <p class="note">这里展示的是从游戏里采集的定点全景和实机录像。自由行走、注册和投稿留在原站。</p>
+ <div class="links"><a href="/town/#opening">看《归城》开场</a><a href="/town/credits.txt">画面署名</a></div>
+</dialog>
+<dialog id="movie" aria-labelledby="film-title">
+ <div class="bar"><h2 id="film-title">第一人称实机漫游</h2><button data-dismiss aria-label="关闭漫游录像"><svg><use href="#i-cross"/></svg></button></div>
+ <video id="walk" controls playsinline muted preload="none" aria-label="从喷泉广场一路走进晨钟教堂，无声录像"></video>
+ <div class="timeline" id="chapters" aria-label="跳转到指定片段"></div>
+ <p class="note" role="status" id="filmState"></p>
+ <div class="links"><button id="toView" class="gold">环视这处地点</button><a href="/town/walk.mp4">打开视频文件</a></div>
+</dialog>
+<dialog id="sharing" aria-labelledby="share-title">
+ <div class="bar"><h2 id="share-title">分享当前视角</h2><button data-dismiss aria-label="关闭分享"><svg><use href="#i-cross"/></svg></button></div>
+ <p id="where"></p>
+ <div class="copyrow"><input id="link" readonly type="url" aria-label="当前视角链接" spellcheck="false"><button id="copy" class="gold"><svg><use href="#i-copy"/></svg>复制链接</button></div>
+ <p class="note" role="status" id="copied">对方打开链接就能看到这个视角，无需登录。</p>
+ <button class="line" id="native" hidden><svg><use href="#i-share"/></svg>用系统分享</button>
+ <div class="qr"><img width="112" height="112" alt="灰石城镇入口二维码" id="qrcode"><div>扫码进入灰石城镇<br><a href="/town/visit.png" download="灰石城镇-分享二维码.png">下载入口二维码</a></div></div>
+</dialog>
+</body>
+</html>

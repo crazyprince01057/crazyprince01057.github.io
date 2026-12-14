@@ -1,0 +1,80 @@
+AI 发电 · 灰石城镇
+冒险者公会 · 非商业试玩与实景导览
+
+定点全景包含游戏内九处地标的十八个第一人称机位。每个全景取自同一机位的六个方向，拖动可转动视角。录像记录原站实际行走画面，经过剪辑、转码，无声。导览不包含注册、交易、投稿或原始项目文件。
+
+场景与光影
+灰石城镇 Three.js 实时渲染。原场景的部分材质与天空源自 Poly Haven，按 CC0 提供。
+https://polyhaven.com/license
+Grass Ground 和 Sakura Bark · Charlotte Baglioni
+Wood Planks · Amal Kumar
+White Plaster Rough 01 · Rob Tuytel
+Lichen Rock · Rico Cilliers
+Kloofendal 48d Partly Cloudy (Pure Sky) · Greg Zaal、Jarod Guest
+
+角色与画面
+部分角色采用中文 AI 拟人创作中的龙娘、学者与鲸鱼娘等形象。
+《归城》序章的立绘来源、作者和许可附在下方。
+全景和录像展示的是本项目的场景与角色，不代表相关 AI 服务方官方发布或授权。
+
+
+AI 发电 ·《冒险归来》角色立绘署名
+
+动画直接采用 CrossPet（lokicorvus）在公开项目中发布的 Q 版透明立绘。
+原角色设定
+- GPT 小龙娘与 Claude 大小姐：ZipZipPipe 的社区 AI 拟人设定。
+- DeepSeek 大肥鱼：上善无形的原创角色「溟月」，ZipZipPipe 的 DeepSeek 女仆鲸鱼娘二创。
+
+素材发布者与原始文件
+https://github.com/lokicorvus/crosspet/tree/50691433a7da3a23fdba9a780f7e94378b377f4a/characters
+https://github.com/lokicorvus/crosspet/blob/50691433a7da3a23fdba9a780f7e94378b377f4a/characters/LICENSE.md
+https://space.bilibili.com/4168597
+https://www.bilibili.com/opus/1247156596114456581
+
+许可
+角色素材以及本序章对这些素材的合成改编按 CC BY-NC-SA 4.0 提供。
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+改动
+序章对原图做了场景内的大小、位置、明暗、画风阶段合成和动作衔接。展示页的 WebP 图片取自成片画面。制作时所用的立绘名称与 CrossPet 原图的对应关系如下。
+
+角色目录 claude
+idle → idle.webp
+walk → running.webp
+rest → reading-2.webp
+wave → bye.webp
+
+角色目录 gpt
+idle → idle.webp
+walk → running.webp
+rest → listening.webp
+wave → bye.webp
+
+角色目录 deepseek
+idle → idle.webp
+walk → running.webp
+rest → eat.webp
+wave → bye.webp
+
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
