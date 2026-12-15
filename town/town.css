@@ -1755,7 +1755,17 @@ body:has(#guild-system[open][data-view=encounter]) :is(.gw-interact,.gw-leap,.gw
 #guild-system[data-view=encounter] .gs-pane-head{margin:3px 0 9px}
 #guild-system[data-view=encounter] .gs-pane-head h2{font-size:22px}
 #guild-system[data-view=encounter] [data-gw-dialogue]{line-height:1.7;font-size:14px;letter-spacing:.015em}
-#guild-system[data-view=encounter] .gw-encounter-body img{width:100%;height:144px;object-fit:contain}
+#guild-system[data-view=encounter] .gw-encounter-body:not(:has(img[hidden])){
+  display:grid;grid-template-columns:clamp(65px,20vw,103px) minmax(0,1fr);gap:14px;align-items:center}
+#guild-system[data-view=encounter] .gw-encounter-body img{width:100%;height:136px;object-fit:contain}
+#guild-system[data-view=encounter] .gw-encounter-body p{min-width:0;overflow-wrap:anywhere}
+#guild-system[data-view=encounter] .gs-actions:has([data-gw-other]:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) auto auto}
+#guild-system[data-view=encounter] .gs-actions:has([data-gw-other]:not([hidden])) button{white-space:normal;line-height:1.38;min-width:0}
+#guild-system .gs-header:not(:has(#gs-viewer)){grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:530px),(pointer:coarse) and (max-height:539px){
+  #guild-system[data-view=encounter] .gs-actions:has([data-gw-other]:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #guild-system[data-view=encounter] .gs-actions:has([data-gw-other]:not([hidden])) .gs-primary{grid-column:1/-1}
+}
 #guild-system[data-view=encounter] .gs-actions{margin-top:14px;gap:9px}
 #guild-system[data-view=encounter] .gs-actions button{min-height:45px;padding:8px 14px;font-size:14px}
 @media(pointer:coarse) and (max-width:539px){
@@ -1774,6 +1784,124 @@ body:has(#guild-system[open][data-view=encounter]) :is(.gw-interact,.gw-leap,.gw
 }
 
 .gw-home-note{max-width:36em;line-height:1.7;margin:14px 0 2px}
+
+/* Grey Quay • the bell register and stamped daily slip live in the original folio. */
+#guild-system .gs-subnav:has([data-gw-tab=day]){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#guild-system .gs-subnav [data-gw-tab]{min-height:44px;min-width:0;text-align:center;padding:6px 2px;letter-spacing:.05em}
+#guild-system .gw-more-work{color:var(--gs-gold);border-color:#c4a56c}
+#guild-system .gw-more-work[hidden]{display:none!important}
+#guild-system :is(.gw-resident,.gw-brief-link,.gw-timetable button,.gw-writ-buttons button):focus-visible{
+  outline:2px solid #ffe5aa;outline-offset:2px;position:relative;z-index:1}
+.gw-brief{display:grid;margin-top:18px;border-block:1px solid #a995644d}
+#guild-system .gw-brief-link{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:45px;color:var(--gs-gold);
+  font:600 14px/1.48 var(--guild-serif);background:none;border:none;text-align:left;padding:6px 4px}
+.gw-brief-link+.gw-brief-link{border-top:1px dashed #a995644d!important}
+.gw-brief-link:after,.gw-visit-tag:after{content:"";display:inline-block;flex:none;width:7px;height:7px;transform:rotate(-45deg);
+  border-right:1.5px solid;border-bottom:1.5px solid;margin:0 6px 0 5px}
+#guild-system .gs-character-body:has(.gw-timetable){display:block}
+.gs-character-body:has(.gw-timetable) .gs-character-picture{display:none}
+.gw-timetable{padding-bottom:4px;color:var(--gs-paper)}
+.gw-skyband{--haze:#8f6e51;--sky:#213e4c;--stone:#17302e;display:flex;position:relative;isolation:isolate;overflow:hidden;
+  align-items:center;gap:19px;min-height:133px;background:radial-gradient(ellipse 57% 120% at 96% 104%,var(--haze),transparent),
+  linear-gradient(115deg,#101f1f 25%,var(--sky));padding:16px 22px;border-block:1px solid #baa6768a}
+.gw-skyband[data-sky=dawn]{--haze:#d69260;--sky:#50637a}
+.gw-skyband[data-sky=day]{--haze:#adc5bc;--sky:#3b5c6a}
+.gw-skyband[data-sky=dusk]{--haze:#d99551;--sky:#633e49}
+.gw-skyband[data-sky=night]{--haze:#495170;--sky:#102339}
+.gw-skyband:after{content:"";position:absolute;z-index:-1;right:0;bottom:0;width:45%;height:95%;
+  background:linear-gradient(0deg,#0a1b1d,var(--stone));opacity:.89;
+  clip-path:polygon(0 100%,13% 83%,20% 87%,27% 70%,31% 74%,31% 53%,33% 49%,35% 35%,37% 49%,39% 53%,39% 76%,47% 78%,56% 60%,63% 68%,63% 43%,61% 43%,67% 27%,69% 5%,71% 27%,77% 43%,75% 43%,75% 66%,81% 59%,88% 76%,90% 76%,90% 44%,94% 32%,98% 44%,98% 71%,100% 71%,100% 100%)}
+.gw-skyband:before{content:"";position:absolute;right:13.8%;bottom:39%;z-index:0;border:1px solid #edc175;width:7px;height:7px;border-radius:50%;
+  background:#f4cf83;box-shadow:0 0 11px #ffbd4fbb}
+.gw-watch-face{flex:0 0 auto;width:95px;height:95px;color:var(--gs-gold);filter:drop-shadow(0 2px 3px #09130e75)}
+.gw-watch-now{font-family:var(--guild-serif);line-height:1.25;z-index:1;text-shadow:0 2px 5px #142120}
+.gw-watch-now strong{font:500 38px/1.15 Georgia,serif;letter-spacing:.025em;font-variant-numeric:tabular-nums}
+.gw-watch-now span{margin-left:12px;font-weight:650;letter-spacing:.11em;color:#f6ddab}
+.gw-watch-now small,.gw-watch-now .gw-next-strike{display:block;font:500 13px/1.55 var(--guild-sans);color:#eef1de;margin:5px 0 0}
+.gw-watch-now .gw-next-strike{color:#f4d295;margin-top:2px}
+.gw-watch-preset,.gw-pace,.gw-bell-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:13px}
+.gw-pace{grid-template-columns:1fr 1fr;margin-top:7px}
+.gw-bell-keys{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:9px;border-top:1px solid #b5a36c45;padding-top:9px}
+#guild-system .gw-timetable .gs-button{min-height:44px;padding:7px 6px;font-size:14px}
+#guild-system .gw-timetable .gw-watch-preset button{flex-direction:column;gap:2px;font:650 16px/1.4 var(--guild-serif);color:#f1d9a4;background:#243b34}
+#guild-system .gw-watch-preset small{font:13px/1.25 Georgia,serif;color:var(--gs-paper);letter-spacing:.04em}
+#guild-system .gw-timetable .gs-button[aria-pressed=true]{background:#445440;color:#ffe4a6;border-color:#e0c285;box-shadow:inset 0 -2px 0 #e0c285}
+#guild-system .gw-bell-keys .gs-button{border-color:#a593683d}
+#guild-system .gw-timetable [data-watch=mute][aria-pressed=true]{color:#d3e7ba;border-color:#638661b0;background:#2b4434;box-shadow:none}
+#guild-system .gw-timetable .gs-button:disabled{opacity:.55;cursor:default}
+#guild-system .gw-watch-note{font-size:13px;color:#c6cbbd;line-height:1.5;margin:9px 0 18px}
+.gw-watch-head{display:flex;align-items:baseline;justify-content:space-between;gap:7px;border-bottom:1px solid var(--gs-line);padding-bottom:7px}
+.gw-watch-head h4{font:650 19px/1.5 var(--guild-serif);margin:0;color:var(--gs-gold)}
+.gw-watch-head span{font-size:12px;color:var(--gs-muted)}
+.gw-residents{display:grid;grid-template-columns:1fr 1fr;column-gap:19px}
+#guild-system .gw-resident{display:flex;align-items:center;min-width:0;width:100%;gap:10px;text-align:left;padding:10px 1px;
+  border:0;border-bottom:1px solid #bead8038;background:none;color:var(--gs-paper);text-shadow:none}
+.gw-resident-art{position:relative;display:block;flex:0 0 46px;align-self:center;height:59px;border:1px solid #ad9564;border-radius:25px 25px 2px 2px;
+ overflow:hidden;background:radial-gradient(#a8946a,#484e3c)}
+.gw-resident-art img{display:block;position:absolute;top:4%;left:50%;height:244%;width:auto;max-width:none;transform:translateX(-50%);object-fit:contain}
+.gw-resident-copy{display:grid;flex:1;font:13px/1.53 var(--guild-sans);min-width:0;color:#d8dece}
+.gw-resident-copy strong{font:650 15px/1.45 var(--guild-serif);color:var(--gs-paper)}
+.gw-resident-copy small{font:12px/1.5 var(--guild-sans);color:#b3c1b4}
+.gw-resident-copy strong small{display:inline-block;color:#d9be8c;margin-left:7px}
+.gw-visit-tag{color:#efd092;font:600 13px/1.4 var(--guild-sans);white-space:nowrap}
+.gw-resident:disabled .gw-visit-tag{color:var(--gs-muted)}
+.gw-resident:disabled .gw-visit-tag:after{display:none}
+.gw-resident:disabled .gw-resident-art{filter:grayscale(.84)}
+#guild-system .gw-resident:disabled{cursor:default}
+#guild-system .gw-docket{border-block:1px solid #c8b07b88;background:linear-gradient(108deg,#263e33,#21332872);
+ margin:10px 0 18px;padding:15px 17px;color:var(--gs-paper);position:relative;isolation:isolate}
+.gw-docket .gw-stamp{color:#e3c384;opacity:.32;position:absolute;right:9px;top:8px;z-index:-1;transform:rotate(8deg)}
+.gw-docket[data-daily-step="4"] .gw-stamp{opacity:.95}
+#guild-system .gw-docket .gw-writ-head{font:600 13px/1.45 var(--guild-sans);color:#efcf93;margin:0}
+.gw-writ-head span{border-left:1px solid #ab976e;padding-left:10px;margin-left:10px}
+.gw-writ-name{font:700 clamp(19px,2.5vw,24px)/1.4 var(--guild-serif);margin:4px 40px 8px 0;letter-spacing:.04em;color:#fff3d5}
+#guild-system .gw-docket .gw-writ-story{font-size:14px;margin:0;line-height:1.75;color:#e2e8d7}
+.gw-writ-path{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.gw-writ-path li{display:flex;align-items:center;font:13px/1.34 var(--guild-sans);gap:8px;color:var(--gs-muted)}
+.gw-writ-path li:before{content:"";display:block;width:7px;height:7px;transform:rotate(45deg);border:1px solid;flex:none}
+.gw-writ-path li[data-state=done]{color:#acdfc0}
+.gw-writ-path li[data-state=done]:before{background:currentColor}
+.gw-writ-path li[data-state=now]{color:#ffda89}
+.gw-writ-path li[data-state=now]:before{outline:1px solid;outline-offset:2px}
+.gw-writ-buttons{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gw-writ-award{font:600 13px/1.45 var(--guild-serif);color:var(--gs-gold)}
+.gw-writ-when{display:block;margin-top:12px;color:#b6c6b9;font:12px/1.58 var(--guild-sans)}
+@media(hover:hover){
+  #guild-system :is(.gw-resident:not(:disabled),.gw-brief-link):hover{background:#b8a57916}
+  #guild-system .gw-timetable .gs-button:enabled:hover{background:#536149;border-color:#e1bd73}
+}
+#guild-system .gw-timetable button:enabled:active,#guild-system .gw-brief-link:active{background:#655d42}
+@media(max-width:910px){
+  .gw-residents{grid-template-columns:1fr}
+}
+@media(max-width:640px),(max-height:550px) and (pointer:coarse){
+  #guild-system .gs-subnav:has([data-gw-tab=day]){gap:2px;margin-bottom:10px}
+  #guild-system .gs-subnav [data-gw-tab]{letter-spacing:0;font-size:14px}
+  .gw-skyband{gap:10px;min-height:104px;padding:12px 11px}
+  .gw-skyband:before{right:9%}
+  .gw-skyband:after{width:31%}
+  .gw-watch-face{width:72px;height:72px}
+  .gw-watch-now strong{font-size:30px}
+  .gw-watch-now span{font-size:15px}
+  .gw-watch-now small,.gw-watch-now .gw-next-strike{font-size:12px}
+  .gw-bell-keys,.gw-watch-preset,.gw-pace{gap:5px;margin-top:8px}
+  #guild-system .gw-docket{padding:12px 11px;margin-top:0}
+  .gw-docket .gw-stamp svg{width:53px;height:53px}
+  #guild-system .gw-timetable .gs-button{font-size:13px;padding-inline:3px;letter-spacing:0}
+  .gw-writ-head span{padding-left:8px;margin-left:8px}
+  .gw-writ-path{gap:9px 7px}
+  .gw-writ-path li{font-size:12px}
+  .gw-watch-face{filter:none}
+}
+@media(max-width:365px){
+  .gw-skyband{padding-inline:7px}
+  .gw-watch-face{width:61px;height:61px}
+  .gw-skyband:after{opacity:.35}
+  .gw-skyband:before{display:none}
+  .gw-resident-copy{font-size:12px}
+  #guild-system .gw-bell-keys .gs-button{font-size:12px;padding-inline:1px}
+  .gw-brief-link{font-size:13px!important}
+}
 
 /* The public guest book sits over the real guild, only before the first walk. */
 body{background:#101e1e;margin:0}
